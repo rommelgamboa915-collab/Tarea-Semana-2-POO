@@ -1,31 +1,26 @@
-
-class Estudiante:
-    # Constructor de la clase
-    def __init__(self, nombre, edad, carrera):
-        self.nombre = nombre
-        self.edad = edad
-        self.carrera = carrera
-
-    # Metodo para mostrar los datos
-    def mostrar_informacion(self):
-        print("Nombre:", self.nombre)
-        print("Edad:", self.edad)
-        print("Carrera:", self.carrera)
-
-    # Metodo para estudiar
-    def estudiar(self):
-        print(self.nombre, "esta estudiando.")
+# Importar las clases del proyecto
+from modelos.producto import Producto
+from modelos.cliente import Cliente
+from servicios.restaurante import Restaurante
 
 
-# Creacion de objetos
-estudiante1 = Estudiante("Carlos", 20, "Ingenieria en Sistemas")
-estudiante2 = Estudiante("Maria", 22, "Administracion")
+# Crear el restaurante
+restaurante = Restaurante("El Buen Sabor")
 
-# Utilizacion de los objetos
-print("=== ESTUDIANTE 1 ===")
-estudiante1.mostrar_informacion()
-estudiante1.estudiar()
+# Crear productos
+producto1 = Producto("Arroz con pollo", 5.50)
+producto2 = Producto("Jugo natural", 2.00)
 
-print("\n=== ESTUDIANTE 2 ===")
-estudiante2.mostrar_informacion()
-estudiante2.estudiar()
+# Crear clientes
+cliente1 = Cliente("Carlos", "0991234567")
+cliente2 = Cliente("María", "0987654321")
+
+# Agregar productos y clientes
+restaurante.agregar_producto(producto1)
+restaurante.agregar_producto(producto2)
+
+restaurante.agregar_cliente(cliente1)
+restaurante.agregar_cliente(cliente2)
+
+# Mostrar información
+restaurante.mostrar_informacion()
